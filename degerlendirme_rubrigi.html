@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mobil Programlama - Değerlendirme Rubriği</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 1.5cm;
+    @bottom-center {
+      content: "Mobil Programlama - Final Ödevi Değerlendirme Rubriği | Sayfa " counter(page);
+      font-size: 8px;
+      color: #888;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a2e;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #0f3460;
+  }
+  .header .course {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0f3460;
+  }
+  .header .title {
+    font-size: 22pt;
+    font-weight: 800;
+    color: #16213e;
+    margin: 4px 0;
+  }
+  .header .subtitle {
+    font-size: 11pt;
+    color: #888;
+  }
+
+  /* ── Rubrik Ana Tablosu ── */
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 10pt;
+  }
+  .rubric-table th {
+    background: #0f3460;
+    color: #fff;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 9.5pt;
+    vertical-align: middle;
+  }
+  .rubric-table th.criterion { text-align: left; width: 18%; }
+  .rubric-table th.excellent { background: #2d6a4f; }
+  .rubric-table th.good { background: #52b788; }
+  .rubric-table th.average { background: #ffc300; color: #333; }
+  .rubric-table th.poor { background: #e76f51; }
+  .rubric-table th.fail { background: #c1121f; }
+
+  .rubric-table td {
+    padding: 10px 10px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .rubric-table td.criterion-cell {
+    font-weight: 600;
+    background: #f0f4ff;
+    vertical-align: middle;
+  }
+  .rubric-table td.excellent-cell { background: #f0fff4; }
+  .rubric-table td.good-cell { background: #fafff5; }
+  .rubric-table td.average-cell { background: #fffef0; }
+  .rubric-table td.poor-cell { background: #fff5f3; }
+  .rubric-table td.fail-cell { background: #fff0f0; }
+
+  .rubric-table .score {
+    font-weight: 700;
+    display: block;
+    text-align: center;
+    font-size: 10pt;
+    margin-bottom: 4px;
+  }
+  .rubric-table .desc { color: #555; }
+
+  /* ── Özet Tablosu ── */
+  .summary-section { margin-top: 24px; }
+  .summary-table {
+    width: 60%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+  .summary-table th {
+    background: #0f3460;
+    color: #fff;
+    padding: 10px 16px;
+    text-align: left;
+  }
+  .summary-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+  }
+  .summary-table .total-row {
+    font-weight: 700;
+    background: #f0f4ff;
+    font-size: 12pt;
+  }
+
+  .note-box {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: #f0f4ff;
+    border-left: 4px solid #0f3460;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+
+  .footer-note {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 9pt;
+    color: #999;
+    border-top: 1px solid #ddd;
+    padding-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="course">Mobil Programlama · 2025–2026 Bahar</div>
+  <div class="title">Final Ödevi Değerlendirme Rubriği</div>
+  <div class="subtitle">Popüler Uygulama Klonu — Frontend Geliştirme · Toplam 100 Puan · Geçme Notu: 50</div>
+</div>
+
+<!-- ═══════════════ ANA RUBRİK TABLOSU ═══════════════ -->
+<table class="rubric-table">
+  <tr>
+    <th class="criterion">Değerlendirme<br>Kriteri</th>
+    <th class="excellent">Mükemmel<br><small>(Tam Puan)</small></th>
+    <th class="good">İyi<br><small>(~%75)</small></th>
+    <th class="average">Orta<br><small>(~%50)</small></th>
+    <th class="poor">Geliştirilmeli<br><small>(~%25)</small></th>
+    <th class="fail">Yetersiz<br><small>(0)</small></th>
+  </tr>
+
+  <!-- 1. Temel Widget -->
+  <tr>
+    <td class="criterion-cell">
+      <strong>1. Temel Widget Kullanımı</strong><br>
+      <span style="color:#0f3460; font-weight:700;">25 Puan</span><br>
+      <small style="color:#888;">Derste işlenen temel widget'ların doğru ve yerinde kullanımı</small>
+    </td>
+    <td class="excellent-cell">
+      <span class="score">25</span>
+      <span class="desc">Scaffold, AppBar, Row, Column, ListView, Card, TextField, Buton vb. en az 8 farklı widget hatasız ve amaca uygun kullanılmış.</span>
+    </td>
+    <td class="good-cell">
+      <span class="score">19</span>
+      <span class="desc">En az 6 farklı temel widget doğru kullanılmış, küçük yerleşim hataları var.</span>
+    </td>
+    <td class="average-cell">
+      <span class="score">13</span>
+      <span class="desc">En az 4 farklı widget kullanılmış ancak bazıları hatalı/eksik yerleştirilmiş.</span>
+    </td>
+    <td class="poor-cell">
+      <span class="score">6</span>
+      <span class="desc">Sadece 2-3 widget kullanılmış, çoğu yanlış veya eksik.</span>
+    </td>
+    <td class="fail-cell">
+      <span class="score">0</span>
+      <span class="desc">Temel widget kullanımı yok veya tamamen hatalı.</span>
+    </td>
+  </tr>
+
+  <!-- 2. UI/UX -->
+  <tr>
+    <td class="criterion-cell">
+      <strong>2. UI/UX Tasarımı</strong><br>
+      <span style="color:#0f3460; font-weight:700;">20 Puan</span><br>
+      <small style="color:#888;">Görsel benzerlik, düzen, renk uyumu, responsive yapı</small>
+    </td>
+    <td class="excellent-cell">
+      <span class="score">20</span>
+      <span class="desc">Orijinal uygulamaya yüksek benzerlik, renk paleti tutarlı, tüm ekran boyutlarında düzgün görünüm, profesyonel duruş.</span>
+    </td>
+    <td class="good-cell">
+      <span class="score">15</span>
+      <span class="desc">Orijinale oldukça benzer, renk uyumu iyi, çoğu ekranda düzgün, küçük hizalama sorunları var.</span>
+    </td>
+    <td class="average-cell">
+      <span class="score">10</span>
+      <span class="desc">Kısmen benzer, renkler tutarsız, bazı taşma/sıkışma sorunları mevcut.</span>
+    </td>
+    <td class="poor-cell">
+      <span class="score">5</span>
+      <span class="desc">Orijinalle zayıf benzerlik, renk/düzen dağınık, responsive değil.</span>
+    </td>
+    <td class="fail-cell">
+      <span class="score">0</span>
+      <span class="desc">Hiçbir tasarım çabası yok, tamamen düz metin.</span>
+    </td>
+  </tr>
+
+  <!-- 3. Çoklu Sayfa -->
+  <tr>
+    <td class="criterion-cell">
+      <strong>3. Çoklu Sayfa Desteği</strong><br>
+      <span style="color:#0f3460; font-weight:700;">10 Puan</span><br>
+      <small style="color:#888;">Navigator.push ile sayfa geçişleri</small>
+    </td>
+    <td class="excellent-cell">
+      <span class="score">10</span>
+      <span class="desc">En az 3 farklı sayfa arasında anlamlı ve akıcı Navigator geçişleri; geri dönüşler düzgün.</span>
+    </td>
+    <td class="good-cell">
+      <span class="score">7</span>
+      <span class="desc">2 sayfa arasında düzgün Navigator geçişi, geri dönüş çalışıyor.</span>
+    </td>
+    <td class="average-cell">
+      <span class="score">5</span>
+      <span class="desc">1 sayfa geçişi var ancak geri dönüş hatalı veya eksik.</span>
+    </td>
+    <td class="poor-cell">
+      <span class="score">3</span>
+      <span class="desc">Sayfa geçişi var ancak çalışmıyor veya hatalı.</span>
+    </td>
+    <td class="fail-cell">
+      <span class="score">0</span>
+      <span class="desc">Tek sayfa — bu kriter opsiyoneldir, puan kırılmaz. Çoklu sayfa yoksa doğal olarak 0.</span>
+    </td>
+  </tr>
+
+  <!-- 4. GitHub Teslimi -->
+  <tr>
+    <td class="criterion-cell">
+      <strong>4. GitHub Teslimi</strong><br>
+      <span style="color:#0f3460; font-weight:700;">15 Puan</span><br>
+      <small style="color:#888;">Repo yapısı, README, commit geçmişi</small>
+    </td>
+    <td class="excellent-cell">
+      <span class="score">15</span>
+      <span class="desc">Public repo, temiz klasör yapısı, detaylı README (ekran görüntülü, widget listeli), 5+ anlamlı commit.</span>
+    </td>
+    <td class="good-cell">
+      <span class="score">11</span>
+      <span class="desc">Public repo, düzgün README, 3-4 commit, ekran görüntüleri var.</span>
+    </td>
+    <td class="average-cell">
+      <span class="score">8</span>
+      <span class="desc">Repo var, README yüzeysel, 2 commit, eksik bilgiler.</span>
+    </td>
+    <td class="poor-cell">
+      <span class="score">4</span>
+      <span class="desc">Repo var ancak README yok veya tek commit.</span>
+    </td>
+    <td class="fail-cell">
+      <span class="score">0</span>
+      <span class="desc">GitHub reposu yok veya link çalışmıyor.</span>
+    </td>
+  </tr>
+
+  <!-- 5. Sınıf Sunumu -->
+  <tr>
+    <td class="criterion-cell">
+      <strong>5. Sınıf Sunumu</strong><br>
+      <span style="color:#0f3460; font-weight:700;">20 Puan</span><br>
+      <small style="color:#888;">Uygulama tanıtımı, soru-cevap, projeksiyon</small>
+    </td>
+    <td class="excellent-cell">
+      <span class="score">20</span>
+      <span class="desc">Akıcı tanıtım, uygulamanın tüm özelliklerini gösterdi, widget seçimlerini açıkladı, sorulara net cevaplar, teknik kurulum sorunsuz.</span>
+    </td>
+    <td class="good-cell">
+      <span class="score">15</span>
+      <span class="desc">İyi tanıtım, çoğu özelliği gösterdi, soruları cevapladı, kurulumda küçük aksaklık.</span>
+    </td>
+    <td class="average-cell">
+      <span class="score">10</span>
+      <span class="desc">Temel tanıtım yaptı, bazı özellikleri atladı, sorulara kısmen cevap, kurulum zaman aldı.</span>
+    </td>
+    <td class="poor-cell">
+      <span class="score">5</span>
+      <span class="desc">Sadece uygulamayı gösterdi, açıklama yapmadı, soruları cevaplayamadı.</span>
+    </td>
+    <td class="fail-cell">
+      <span class="score">0</span>
+      <span class="desc">Sunum yapmadı veya uygulama çalıştırılamadı.</span>
+    </td>
+  </tr>
+
+  <!-- 6. Kod Özgünlüğü -->
+  <tr>
+    <td class="criterion-cell">
+      <strong>6. Kod Özgünlüğü</strong><br>
+      <span style="color:#0f3460; font-weight:700;">10 Puan</span><br>
+      <small style="color:#888;">Özgün kod, AI tespiti</small>
+    </td>
+    <td class="excellent-cell">
+      <span class="score">10</span>
+      <span class="desc">Kod tamamen özgün, derste işlenen widget'lar kullanılmış, AI veya kopya tespit edilmemiş.</span>
+    </td>
+    <td class="good-cell">
+      <span class="score">—</span>
+      <span class="desc">—</span>
+    </td>
+    <td class="average-cell">
+      <span class="score">—</span>
+      <span class="desc">—</span>
+    </td>
+    <td class="poor-cell">
+      <span class="score">—</span>
+      <span class="desc">—</span>
+    </td>
+    <td class="fail-cell">
+      <span class="score">0</span>
+      <span class="desc">AI ile üretildiği tespit edildi. Derste işlenmemiş widget'lar, prompt injection izleri bulundu. <strong>Diğer kriterler etkilenmez.</strong></span>
+    </td>
+  </tr>
+</table>
+
+<!-- ═══════════════ PUAN ÖZETİ ═══════════════ -->
+<div class="summary-section">
+  <table class="summary-table">
+    <tr><th style="text-align:left;">Kriter</th><th>Max Puan</th></tr>
+    <tr><td style="text-align:left;">1. Temel Widget Kullanımı</td><td>25</td></tr>
+    <tr><td style="text-align:left;">2. UI/UX Tasarımı</td><td>20</td></tr>
+    <tr><td style="text-align:left;">3. Çoklu Sayfa Desteği</td><td>10</td></tr>
+    <tr><td style="text-align:left;">4. GitHub Teslimi</td><td>15</td></tr>
+    <tr><td style="text-align:left;">5. Sınıf Sunumu</td><td>20</td></tr>
+    <tr><td style="text-align:left;">6. Kod Özgünlüğü</td><td>10</td></tr>
+    <tr class="total-row"><td style="text-align:left;">TOPLAM</td><td>100</td></tr>
+  </table>
+</div>
+
+<div class="note-box">
+  <strong>📌 Değerlendirme Notları:</strong>
+  <ul style="margin: 8px 0 0 0; padding-left: 18px;">
+    <li><strong>Geçme notu 50 puandır.</strong> Vize ortalamasının 35 olması nedeniyle, temel widget'ları doğru kullanarak rahatlıkla geçer not alınabilir.</li>
+    <li>Kod Özgünlüğü kriterinden 0 alınması, diğer kriterleri etkilemez. Yani AI kullanımı tespit edilse bile öğrenci diğer kriterlerden puan alabilir.</li>
+    <li>Her kriter bağımsız değerlendirilir. Ara puanlar (örn. 22, 17, 8) verilebilir.</li>
+    <li>Değerlendirme sırasında öğrencinin uygulamayı projeksiyonda canlı olarak göstermesi ve soruları cevaplaması beklenir.</li>
+  </ul>
+</div>
+
+<div class="footer-note">
+  Mobil Programlama · 2025–2026 Bahar Dönemi · Final Ödevi Değerlendirme Rubriği · Şeffaf ve adil değerlendirme ilkesiyle hazırlanmıştır.
+</div>
+
+</body>
+</html>

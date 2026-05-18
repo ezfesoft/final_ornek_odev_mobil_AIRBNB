@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mobil Programlama - Final Ödevi Sunumu</title>
+<style>
+  @page {
+    size: 1024px 768px;
+    margin: 0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+  }
+
+  .slide {
+    width: 1024px;
+    height: 768px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Slide 1: Kapak ── */
+  .slide-cover {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+    color: #fff;
+  }
+  .slide-cover .badge {
+    font-size: 14pt;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #e94560;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .slide-cover h1 {
+    font-size: 36pt;
+    font-weight: 800;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .slide-cover .divider {
+    width: 100px;
+    height: 4px;
+    background: #e94560;
+    margin: 20px auto;
+  }
+  .slide-cover .meta {
+    font-size: 13pt;
+    color: #b0b8c8;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  /* ── Slayt Renk Temaları ── */
+  .slide-blue {
+    background: linear-gradient(160deg, #f0f4ff 0%, #e8eeff 100%);
+  }
+  .slide-white {
+    background: #ffffff;
+  }
+  .slide-dark {
+    background: #16213e;
+    color: #fff;
+  }
+
+  /* ── İçerik Stilleri ── */
+  .slide-title {
+    font-size: 28pt;
+    font-weight: 700;
+    color: #0f3460;
+    margin-bottom: 30px;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    padding-bottom: 12px;
+    display: inline-block;
+  }
+  .slide-dark .slide-title {
+    color: #fff;
+    border-bottom-color: #e94560;
+  }
+
+  .content-left {
+    align-self: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+  .content-left h2 {
+    font-size: 22pt;
+    color: #0f3460;
+    margin-bottom: 20px;
+  }
+  .content-left ul {
+    font-size: 16pt;
+    line-height: 2;
+    padding-left: 28px;
+  }
+  .content-left li {
+    margin-bottom: 6px;
+  }
+
+  /* ── Kart Grid ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .card .emoji {
+    font-size: 36pt;
+    margin-bottom: 8px;
+  }
+  .card h3 {
+    font-size: 16pt;
+    color: #0f3460;
+    margin: 8px 0;
+  }
+  .card p {
+    font-size: 12pt;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ── Tablo ── */
+  .score-table {
+    width: 80%;
+    border-collapse: collapse;
+    font-size: 14pt;
+  }
+  .score-table th {
+    background: #0f3460;
+    color: #fff;
+    padding: 12px 18px;
+  }
+  .score-table td {
+    padding: 10px 18px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+  }
+  .score-table .highlight {
+    background: #f0f4ff;
+    font-weight: 700;
+    font-size: 16pt;
+  }
+
+  /* ── İpucu Kutuları ── */
+  .tip-box {
+    background: #fff;
+    border-left: 5px solid #2d6a4f;
+    padding: 16px 20px;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 14pt;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .tip-box strong { color: #0f3460; }
+
+  /* ── Sayfa Numarası ── */
+  .page-num {
+    position: absolute;
+    bottom: 24px;
+    right: 40px;
+    font-size: 10pt;
+    color: #999;
+  }
+  .slide-dark .page-num { color: #666; }
+
+  /* ── Timeline ── */
+  .timeline {
+    width: 100%;
+    display: flex;
+    gap: 0;
+    margin-top: 20px;
+  }
+  .timeline-item {
+    flex: 1;
+    text-align: center;
+    padding: 20px 12px;
+    background: #fff;
+    border-radius: 8px;
+    margin: 0 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .timeline-item .step {
+    font-size: 24pt;
+    font-weight: 800;
+    color: #e94560;
+  }
+  .timeline-item h4 {
+    font-size: 13pt;
+    color: #0f3460;
+    margin: 8px 0;
+  }
+  .timeline-item p {
+    font-size: 10pt;
+    color: #888;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ SLIDE 1: KAPAK ═══════════════ -->
+<div class="slide slide-cover">
+  <div class="badge">Mobil Programlama · 2025–2026 Bahar</div>
+  <h1>Final Ödevi<br>Popüler Uygulama Klonu</h1>
+  <div class="divider"></div>
+  <div class="meta">
+    Frontend Geliştirme · Flutter<br>
+    Değerlendirme: 100 Puan · Geçme: 50
+  </div>
+  <div class="page-num" style="color:#555;">1 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 2: ÖDEV KONUSU ═══════════════ -->
+<div class="slide slide-blue">
+  <div class="slide-title">🎯 Ödev Konusu</div>
+  <div class="content-left">
+    <p style="font-size:18pt; line-height:1.6; color:#333;">
+      Günlük hayatta yaygın olarak kullanılan <strong>popüler bir mobil uygulamanın</strong><br>
+      <span style="color:#e94560; font-weight:700;">frontend (kullanıcı arayüzü) klonunu</span> Flutter ile geliştirin.
+    </p>
+
+    <div class="card-grid" style="margin-top:30px;">
+      <div class="card">
+        <div class="emoji">📱</div>
+        <h3>Sadece Frontend</h3>
+        <p>Backend, API, veritabanı yok. Görsel arayüz yeterli.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🎨</div>
+        <h3>Görsel Benzerlik</h3>
+        <p>Orijinal uygulamaya mümkün olduğunca benzemeli.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📄</div>
+        <h3>Tek Sayfa Yeterli</h3>
+        <p>Çoklu sayfa yapana +10 bonus puan.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🧩</div>
+        <h3>Temel Widget'lar</h3>
+        <p>Sadece derste işlenen widget'ları kullanın.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">2 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 3: ÖRNEK UYGULAMALAR ═══════════════ -->
+<div class="slide slide-white">
+  <div class="slide-title">💡 Örnek Uygulama Fikirleri</div>
+  <div class="card-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+    <div class="card">
+      <div class="emoji">📷</div>
+      <h3>Instagram</h3>
+      <p>Akış, profil, hikaye baloncukları</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🐦</div>
+      <h3>Twitter / X</h3>
+      <p>Tweet akışı, profil, bildirimler</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎵</div>
+      <h3>Spotify</h3>
+      <p>Ana sayfa, çalma listesi, albüm</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💬</div>
+      <h3>WhatsApp</h3>
+      <p>Sohbet listesi, sohbet ekranı</p>
+    </div>
+    <div class="card">
+      <div class="emoji">▶️</div>
+      <h3>YouTube</h3>
+      <p>Ana sayfa, video kartları</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎬</div>
+      <h3>Netflix</h3>
+      <p>Keşfet, detay sayfası</p>
+    </div>
+  </div>
+  <div class="page-num">3 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 4: TEKNİK GEREKSİNİMLER ═══════════════ -->
+<div class="slide slide-blue">
+  <div class="slide-title">🛠️ Teknik Gereksinimler</div>
+  <table class="score-table" style="font-size:13pt;">
+    <tr><th style="text-align:left;">Kategori</th><th>Widget'lar</th></tr>
+    <tr><td style="text-align:left; font-weight:600;">Yapısal</td><td>Scaffold, AppBar, BottomNavigationBar, Drawer</td></tr>
+    <tr><td style="text-align:left; font-weight:600;">Düzen</td><td>Column, Row, Stack, ListView, GridView</td></tr>
+    <tr><td style="text-align:left; font-weight:600;">İçerik</td><td>Text, Image, Icon, Card, CircleAvatar</td></tr>
+    <tr><td style="text-align:left; font-weight:600;">Girdi</td><td>TextField, ElevatedButton, TextButton, IconButton</td></tr>
+    <tr><td style="text-align:left; font-weight:600;">Stil</td><td>Padding, Container, SizedBox, Divider</td></tr>
+    <tr><td style="text-align:left; font-weight:600;">Gezinme</td><td>Navigator.push, MaterialPageRoute</td></tr>
+  </table>
+
+  <div class="tip-box" style="margin-top:20px; border-left-color:#e94560;">
+    <strong>⚠️ AI Kullanımı:</strong> CustomPainter, AnimatedBuilder, SliverAppBar gibi derste işlenmemiş widget'lar tespit edilirse <strong>Kod Özgünlüğü</strong> kriterinden 0 alırsınız.
+  </div>
+  <div class="page-num">4 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 5: DEĞERLENDİRME ═══════════════ -->
+<div class="slide slide-white">
+  <div class="slide-title">📊 Değerlendirme Kriterleri</div>
+  <table class="score-table" style="width:70%;">
+    <tr><th style="text-align:left;">Kriter</th><th>Puan</th></tr>
+    <tr><td style="text-align:left;">1. Temel Widget Kullanımı</td><td>25</td></tr>
+    <tr><td style="text-align:left;">2. UI/UX Tasarımı</td><td>20</td></tr>
+    <tr><td style="text-align:left;">3. Çoklu Sayfa Desteği</td><td>10</td></tr>
+    <tr><td style="text-align:left;">4. GitHub Teslimi</td><td>15</td></tr>
+    <tr><td style="text-align:left;">5. Sınıf Sunumu</td><td>20</td></tr>
+    <tr><td style="text-align:left;">6. Kod Özgünlüğü</td><td>10</td></tr>
+    <tr class="highlight"><td style="text-align:left;">TOPLAM</td><td>100</td></tr>
+  </table>
+
+  <div style="margin-top:30px; text-align:center;">
+    <span style="font-size:48pt; font-weight:800; color:#2d6a4f;">50</span>
+    <span style="font-size:18pt; color:#888; margin-left:10px;">Geçme Notu</span>
+  </div>
+  <p style="font-size:12pt; color:#888; margin-top:10px;">Vize ortalaması 35 → Bu ödev önemli bir telafi fırsatı!</p>
+  <div class="page-num">5 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 6: TESLİM & SUNUM ═══════════════ -->
+<div class="slide slide-blue">
+  <div class="slide-title">📦 Teslim ve Sunum</div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="step">1</div>
+      <h4>Geliştirme</h4>
+      <p>Flutter ile uygulamayı geliştir, temel widget'ları kullan</p>
+    </div>
+    <div class="timeline-item">
+      <div class="step">2</div>
+      <h4>GitHub</h4>
+      <p>Public repo oluştur, README yaz, en az 3 commit yap</p>
+    </div>
+    <div class="timeline-item">
+      <div class="step">3</div>
+      <h4>Teslim</h4>
+      <p>Repo linkini sisteme yükle</p>
+    </div>
+    <div class="timeline-item">
+      <div class="step">4</div>
+      <h4>Sunum</h4>
+      <p>Sınav günü projeksiyonla 5 dk canlı demo</p>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:30px;">
+    <strong>🎤 Sunumda Anlatmanız Gerekenler:</strong><br>
+    • Hangi uygulamayı klonladınız ve neden?<br>
+    • Hangi widget'ları kullandınız?<br>
+    • Uygulamanın canlı demosu<br>
+    • Karşılaştığınız zorluklar
+  </div>
+  <div class="page-num">6 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 7: İPUÇLARI ═══════════════ -->
+<div class="slide slide-white">
+  <div class="slide-title">💡 İpuçları</div>
+  <div class="content-left" style="display:flex; flex-direction:column; gap:12px;">
+    <div class="tip-box">
+      <strong>🎯 Hedef:</strong> Mükemmel klon değil, widget'ları doğru kullanabildiğinizi göstermeniz bekleniyor.
+    </div>
+    <div class="tip-box">
+      <strong>🎨 Renk & İkon:</strong> Coolors.co ile renk paleti, Flutter'ın built-in Icons sınıfı yeterli.
+    </div>
+    <div class="tip-box">
+      <strong>🖼️ Görseller:</strong> Unsplash (ücretsiz fotoğraf) veya Placeholder.com kullanabilirsiniz.
+    </div>
+    <div class="tip-box">
+      <strong>📝 README:</strong> Proje adı, klonlanan uygulama, widget listesi, ekran görüntüleri, öğrenci bilgileri.
+    </div>
+    <div class="tip-box">
+      <strong>💻 Canlı Demo:</strong> Sınavdan önce bilgisayarında çalıştığından emin ol!
+    </div>
+  </div>
+  <div class="page-num">7 / 8</div>
+</div>
+
+<!-- ═══════════════ SLIDE 8: SORU-CEVAP ═══════════════ -->
+<div class="slide slide-cover">
+  <div class="badge">Mobil Programlama · 2025–2026 Bahar</div>
+  <h1 style="font-size:42pt;">❓<br>Soru & Cevap</h1>
+  <div class="divider"></div>
+  <div class="meta" style="font-size:15pt;">
+    Başarılar dileriz! 🚀<br><br>
+    <span style="font-size:11pt; color:#888;">Detaylı kılavuz ve rubrik PDF'leri inceleyiniz.</span>
+  </div>
+  <div class="page-num" style="color:#555;">8 / 8</div>
+</div>
+
+</body>
+</html>
